@@ -1,0 +1,25 @@
+﻿@model IEnumerable<RecipeCostCalculator.Models.Ingredient>
+
+<h2>Ingredients</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Cost</th>
+            <th>Unit</th>
+            <th>Currency</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.CostPerUnit</td>
+                <td>@item.Unit?.ShortName</td>
+                <td>@item.Currency?.Symbol</td>
+            </tr>
+            }
+    </tbody>
+</table>
